@@ -1,0 +1,9 @@
+{
+  "name": "kids-memory-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "兒童記憶配對遊戲 - 翻牌配對可愛動物",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

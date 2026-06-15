@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>接水果 🧺</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #87CEEB 0%, #FFE4B5 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .game {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 32px;
+    padding: 20px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    position: relative;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .top h1 {
+    color: #5a3e2b;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.5);
+    color: #5a3e2b;
+    text-decoration: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.75); }
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    color: #5a3e2b;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 8px 4px 12px;
+  }
+  .lives { color: #ff4757; }
+  .canvas-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.3);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    touch-action: none;
+  }
+  .overlay {
+    display: none;
+    text-align: center;
+    padding: 32px 16px;
+    color: #5a3e2b;
+  }
+  .overlay.show { display: block; }
+  .overlay h2 { font-size: 2rem; }
+  .overlay p { font-size: 1.1rem; margin: 8px 0 16px; }
+  .btn {
+    background: #6bcb77;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+  .btn:hover { transform: scale(1.06); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+  .board.hidden { display: none; }
+
+  @media (max-width: 420px) {
+    .game { padding: 14px; }
+    .top h1 { font-size: 1.2rem; }
+    .stats { font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <div class="top">
+    <h1>🧺 接水果</h1>
+    <a class="back-btn" href="index.html">← 返回</a>
+  </div>
+  <div class="stats">
+    <span>🍎 得分: <span id="score">0</span></span>
+    <span class="lives">❤️ <span id="lives">3</span></span>
+  </div>
+  <div class="board" id="board">
+    <div class="canvas-wrap">
+      <canvas id="canvas" width="400" height="400"></canvas>
+    </div>
+  </div>
+  <div class="overlay" id="overlay">
+    <h2 id="resultTitle">💥 遊戲結束</h2>
+    <p>接住了 <span id="finalScore">0</span> 顆水果！</p>
+    <button class="btn" onclick="initGame()">🔄 再玩一次</button>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const FRUITS = ['🍎','🍊','🍋','🍇','🍓','🍑','🍒','🍌','🥝','🍉'];
+  const BASKET = '🧺';
+  const W = 400, H = 400;
+  const BASKET_W = 60, BASKET_H = 20;
+
+  let score = 0, lives = 3, running = false;
+  let basketX = W / 2 - BASKET_W / 2;
+  let fruits = [];
+  let animId = null, spawnTimer = null;
+  let missed = 0;
+
+  function initGame() {
+    document.getElementById('board').classList.remove('hidden');
+    document.getElementById('overlay').classList.remove('show');
+    score = 0; lives = 3; missed = 0; fruits = [];
+    basketX = W / 2 - BASKET_W / 2;
+    document.getElementById('score').textContent = '0';
+    document.getElementById('lives').textContent = '3';
+    running = true;
+
+    if (animId) cancelAnimationFrame(animId);
+    if (spawnTimer) clearInterval(spawnTimer);
+    spawnTimer = setInterval(() => { if (running) spawnFruit(); }, 900);
+    for (let i = 0; i < 3; i++) setTimeout(spawnFruit, i * 300);
+    loop();
+  }
+
+  function spawnFruit() {
+    if (!running) return;
+    const fruit = FRUITS[Math.floor(Math.random() * FRUITS.length)];
+    const x = 20 + Math.random() * (W - 40);
+    const speed = 1 + Math.random() * 1.2 + (30 - Math.min(30, score)) * 0.03;
+    fruits.push({ x, y: -20, emoji: fruit, speed, r: 14 });
+  }
+
+  function loop() {
+    if (!running) return;
+    update();
+    draw();
+    animId = requestAnimationFrame(loop);
+  }
+
+  function update() {
+    const basketTop = H - 40;
+
+    for (let i = fruits.length - 1; i >= 0; i--) {
+      const f = fruits[i];
+      f.y += f.speed;
+
+      // check catch
+      if (f.y + f.r >= basketTop && f.y - f.r <= basketTop + BASKET_H) {
+        if (f.x + f.r > basketX && f.x - f.r < basketX + BASKET_W) {
+          score++;
+          document.getElementById('score').textContent = score;
+          fruits.splice(i, 1);
+          continue;
+        }
+      }
+
+      // missed
+      if (f.y - f.r > H) {
+        fruits.splice(i, 1);
+        missed++;
+        lives = Math.max(0, 3 - missed);
+        document.getElementById('lives').textContent = lives;
+        if (lives <= 0) { running = false; endGame(); return; }
+      }
+    }
+
+    // difficulty ramp
+    if (score > 0 && score % 5 === 0 && spawnTimer) {
+      clearInterval(spawnTimer);
+      const interval = Math.max(400, 900 - score * 20);
+      spawnTimer = setInterval(() => { if (running) spawnFruit(); }, interval);
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // sky gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#87CEEB');
+    grad.addColorStop(1, '#FFE4B5');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // clouds
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    [[30,40,50],[160,60,40],[310,30,45]].forEach(([cx,cy,r]) => {
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx-18,cy+6,r*0.7,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx+18,cy+6,r*0.7,0,Math.PI*2); ctx.fill();
+    });
+
+    // fruits
+    fruits.forEach(f => {
+      ctx.font = '24px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(f.emoji, f.x, f.y);
+    });
+
+    // basket
+    const bx = basketX, by = H - 40;
+    ctx.font = '32px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(BASKET, bx + BASKET_W / 2, by + BASKET_H / 2);
+  }
+
+  function endGame() {
+    if (spawnTimer) { clearInterval(spawnTimer); spawnTimer = null; }
+    document.getElementById('board').classList.add('hidden');
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('resultTitle').textContent = score >= 15 ? '🏆 水果大師！' : score >= 8 ? '👍 接得不錯！' : '💥 再接再厲！';
+    document.getElementById('overlay').classList.add('show');
+  }
+
+  // mouse
+  canvas.addEventListener('mousemove', (e) => {
+    if (!running) return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = W / rect.width;
+    const mx = (e.clientX - rect.left) * scaleX;
+    basketX = Math.max(0, Math.min(W - BASKET_W, mx - BASKET_W / 2));
+  });
+
+  // touch
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (!running) return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = W / rect.width;
+    const mx = (e.touches[0].clientX - rect.left) * scaleX;
+    basketX = Math.max(0, Math.min(W - BASKET_W, mx - BASKET_W / 2));
+  }, { passive: false });
+
+  // keyboard
+  const keys = {};
+  document.addEventListener('keydown', (e) => { keys[e.key] = true; });
+  document.addEventListener('keyup', (e) => { keys[e.key] = false; });
+  setInterval(() => {
+    if (!running) return;
+    if (keys['ArrowLeft'] || keys['a']) basketX = Math.max(0, basketX - 8);
+    if (keys['ArrowRight'] || keys['d']) basketX = Math.min(W - BASKET_W, basketX + 8);
+  }, 16);
+
+  initGame();
+</script>
+</body>
+</html>
