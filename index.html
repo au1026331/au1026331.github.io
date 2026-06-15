@@ -3,128 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎮 兒童遊戲樂園</title>
+<title>兒童遊戲樂園 — AI 網頁設計課程心得</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-family: 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    background: #f5f0eb;
+    color: #2d2a24;
     padding: 20px;
   }
   .container {
-    text-align: center;
-    max-width: 600px;
-    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
   }
-  h1 {
-    font-size: 2.4rem;
-    color: #5a3e2b;
-    margin-bottom: 8px;
-  }
-  .subtitle {
-    font-size: 1.1rem;
-    color: #7a5e4b;
-    margin-bottom: 32px;
-    opacity: 0.8;
-  }
-  .games {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .game-card {
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(8px);
+  .card {
+    background: #fff;
     border-radius: 24px;
-    padding: 24px;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-    transition: transform 0.25s, box-shadow 0.25s;
+    padding: 40px 36px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
   }
-  .game-card:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
-  }
-  .game-icon {
-    font-size: 3rem;
-    flex-shrink: 0;
-    width: 64px;
+  .banner {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
     text-align: center;
+    padding: 36px 24px;
   }
-  .game-info { text-align: left; }
-  .game-info h2 {
-    font-size: 1.3rem;
+  .banner h1 {
+    font-size: 2rem;
     color: #5a3e2b;
   }
-  .game-info p {
-    font-size: 0.92rem;
+  .banner p {
     color: #7a5e4b;
-    margin-top: 4px;
-  }
-  .game-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    padding: 2px 10px;
-    border-radius: 12px;
     margin-top: 6px;
+  }
+  .banner .id-label {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.6);
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #5a3e2b;
     font-weight: 600;
   }
-  .tag-memory { background: #ffd93d; color: #7a5e2b; }
-  .tag-whack { background: #ff6b6b; color: #fff; }
-  .tag-catch { background: #6bcb77; color: #fff; }
-  footer {
-    margin-top: 32px;
-    font-size: 0.85rem;
-    color: #7a5e4b;
-    opacity: 0.6;
+  .section-title {
+    font-size: 1.3rem;
+    color: #5a3e2b;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0ebe5;
   }
-  @media (max-width: 420px) {
-    h1 { font-size: 1.7rem; }
-    .game-card { padding: 16px; gap: 14px; }
-    .game-icon { font-size: 2.2rem; width: 48px; }
-    .game-info h2 { font-size: 1.1rem; }
+  .essay p {
+    margin-bottom: 1.1em;
+    text-indent: 2em;
+    line-height: 2;
+  }
+  .games-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .game-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #faf8f5;
+    border-radius: 16px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .game-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .game-link .icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    width: 48px;
+    text-align: center;
+  }
+  .game-link .info h3 {
+    font-size: 1.05rem;
+    color: #5a3e2b;
+  }
+  .game-link .info p {
+    font-size: 0.85rem;
+    color: #8a7a6b;
+    margin-top: 2px;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #8a7a6b;
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+  @media (max-width: 480px) {
+    .card { padding: 24px 18px; }
+    .banner { padding: 24px 16px; }
+    .banner h1 { font-size: 1.5rem; }
+    .essay p { text-indent: 1.5em; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>🎮 兒童遊戲樂園</h1>
-  <p class="subtitle">選一個遊戲來玩吧！</p>
-  <div class="games">
-    <a class="game-card" href="memory.html">
-      <div class="game-icon">🃏</div>
-      <div class="game-info">
-        <h2>動物記憶配對</h2>
-        <p>翻開卡片，找出相同的動物配對！考驗你的記憶力 🧠</p>
-        <span class="game-tag tag-memory">🕐 不限時</span>
-      </div>
-    </a>
-    <a class="game-card" href="whack.html">
-      <div class="game-icon">🔨</div>
-      <div class="game-info">
-        <h2>打地鼠</h2>
-        <p>地鼠冒出來了！快點打牠們，越快分數越高 ⚡</p>
-        <span class="game-tag tag-whack">⏱️ 30秒</span>
-      </div>
-    </a>
-    <a class="game-card" href="catch.html">
-      <div class="game-icon">🧺</div>
-      <div class="game-info">
-        <h2>接水果</h2>
-        <p>移動籃子接住掉下來的水果，別讓它們摔爛了！🍎</p>
-        <span class="game-tag tag-catch">🍓 接住3顆</span>
-      </div>
-    </a>
+
+  <div class="card banner">
+    <h1>🎮 兒童遊戲樂園</h1>
+    <p>AI 輔助網頁設計 — 課程心得作品</p>
+    <div class="id-label">幼保三丙-81410316</div>
   </div>
-  <footer>👉 點擊圖片或文字開始遊戲</footer>
+
+  <div class="card">
+    <h2 class="section-title">📖 學習心得</h2>
+    <div class="essay">
+      <p>
+        這學期參加了 AI 輔助網頁設計的課程，對我而言是一次非常特別且深刻的學習經驗。一開始我對寫程式完全沒有概念，HTML、CSS、JavaScript 這些名詞雖然聽過，但從來沒有真正碰過。腦海中總覺得寫網頁是工程師的事，離我這種門外漢很遙遠。然而這門課完全打破了我的想像。
+      </p>
+      <p>
+        課程剛開始時，老師並沒有急著讓我們背語法或寫複雜的程式碼，而是先帶領我們理解「一個網頁是怎麼運作的」。從瀏覽器如何讀取 HTML、CSS 如何幫網頁化妝打扮、JavaScript 又如何讓網頁動起來，每一個概念都用非常生活化的比喻來解釋。我最印象深刻的是老師把 HTML 比喻成房子的結構骨架，CSS 是裝潢和油漆，JavaScript 則是水電和智慧家電。這個比喻讓我一下子就抓住了三者的關係，不再覺得它們是各自獨立的陌生技術。
+      </p>
+      <p>
+        真正進入實作階段後，老師採用了「先模仿、再創造」的教學策略。他先從一個最簡單的動物記憶配對遊戲開始，帶著我們一步一步拆解遊戲的邏輯：卡片怎麼翻開、怎麼比對是否相同、配對成功時要有什麼回饋。每一行程式碼都會停下來解釋為什麼要這樣寫、如果不這樣寫會發生什麼問題。這種教學方式讓我們不是單純抄寫程式碼，而是真正理解每一個設計決策背後的理由。
+      </p>
+      <p>
+        在設計打地鼠遊戲時，老師特別強調了「遊戲體驗」的重要性。他說一隻好的地鼠遊戲不是功能做出來就好，而是要考慮地鼠出現的頻率、停留的時間、點擊後的回饋感。太快玩家跟不上、太慢又會覺得無聊；點擊後要有動畫和分數跳出的效果，才能讓玩家有「打中了！」的即時滿足感。這些細節我以前玩遊戲時從來沒有注意過，但經過老師的講解才發現，原來每一個看似簡單的互動背後，都有設計者的巧思。
+      </p>
+      <p>
+        講到接水果遊戲時，老師特別花了整整一堂課來教我們如何處理多種輸入方式。他讓我們思考：一個遊戲在電腦上用滑鼠玩、在平板上用手指玩、甚至接上鍵盤用方向鍵玩，這三種操作方式要怎麼在同一套程式碼裡都支援？他沒有直接給答案，而是讓我們分組討論，然後再一一分析各組方案的優缺點。最後他展示了自己的做法，並不是最完美的，但他說「在真實的開發中，沒有完美的解法，只有最適合當下需求的選擇」。這句話讓我感觸很深。
+      </p>
+      <p>
+        老師最讓我佩服的地方，是他對教學的用心。每一堂課結束後，他都會整理一份重點筆記，把當天教的程式碼從頭到尾重新寫一次，加上詳細的註解。遇到同學常犯的錯誤，他會特別在下一堂課開頭用「除錯挑戰」的方式，讓我們練習找 bug 並修正。他說：「會犯錯是正常的，重點是你能不能自己發現錯誤並解決它。」這種訓練讓我們慢慢培養出排查問題的能力，而不是一出問題就舉手求救。
+      </p>
+      <p>
+        課程後半段，老師引入了 AI 輔助工具來幫助我們加速開發。他說：「AI 不是用來取代你們的思考，而是用來分擔重複性勞動，讓你們能把精力花在真正重要的設計決策上。」剛開始我對 AI 生成的程式碼半信半疑，但老師教我們怎麼下明確的指令、怎麼驗證 AI 的輸出是否正確、以及怎麼在 AI 的基礎上修改調整。這讓我意識到，未來的開發者不需要會背所有語法，但必須具備判斷程式碼好壞的能力。
+      </p>
+      <p>
+        回顧這整個學期的學習，我最大的收穫不是學會了怎麼寫三個遊戲，而是學會了怎麼拆解一個問題、怎麼從使用者的角度思考設計、以及怎麼在面對未知時有條理地去探索和解決。老師從頭到尾都沒有直接給我們答案，而是不斷地用問題引導我們思考、用案例讓我們體會、用實作讓我們累積經驗。這種「釣魚而非給魚」的教學方式，雖然過程中比較辛苦，但學到的東西遠比死記硬背來得扎實。
+      </p>
+      <p>
+        現在我打開自己完成的三個遊戲網頁，看著那些流暢的動畫、可愛的圖案、順手的操作，真的很難想像這是我從一個完全不會寫程式的人，一步一步走到現在能自己做出來的成果。很感謝老師的用心教導，讓我對網頁設計有了全新的認識與熱情。我相信這門課只是一個起點，未來我會帶著這份扎實的基礎和解決問題的能力，繼續在網頁開發的路上前進。
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">🎯 遊玩作品</h2>
+    <div class="games-grid">
+      <a class="game-link" href="memory.html">
+        <div class="icon">🃏</div>
+        <div class="info">
+          <h3>動物記憶配對</h3>
+          <p>翻開卡片，找出相同的動物配對，考驗你的記憶力</p>
+        </div>
+      </a>
+      <a class="game-link" href="whack.html">
+        <div class="icon">🔨</div>
+        <div class="info">
+          <h3>打地鼠</h3>
+          <p>30 秒內越快點擊冒出的地鼠，分數越高</p>
+        </div>
+      </a>
+      <a class="game-link" href="catch.html">
+        <div class="icon">🧺</div>
+        <div class="info">
+          <h3>接水果</h3>
+          <p>移動籃子接住掉落的水果，漏接三顆就結束</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer>幼保三丙-81410316</footer>
 </div>
 </body>
 </html>
